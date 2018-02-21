@@ -5,6 +5,8 @@ Build-Depends: debhelper (>= 9), dh-autoreconf, libudev-dev [linux-any], libusb-
 Standards-Version: 3.9.6
 Section: libs
 Homepage: http://www.signal11.us/oss/hidapi/
+Vcs-Git: https://salsa.debian.org/debian/hidapi.git
+Vcs-Browser: https://salsa.debian.org/debian/hidapi
 
 Package: libhidapi-dev
 Section: libdevel
