@@ -2,6 +2,7 @@ hidapi (0.8.0~rc1+git20140818.d17db57+dfsg-2) UNRELEASED; urgency=medium
 
   * d/control: Indicate that we're now using a VCS on salsa
   * d/control: Change priority from extra to optional per 4.0.1
+  * d/copyright: Change urls to use https
 
  -- Scott Talbert <swt@techie.net>  Tue, 20 Feb 2018 21:05:35 -0500
 
