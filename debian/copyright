@@ -4,7 +4,7 @@ Source: https://github.com/signal11/hidapi
 Files-Excluded:
  windows/ddk_build/makefile
  testgui/mac_support.cpp
-License: HIDAPI-License-Overview
+Comment:
  HIDAPI can be used under one of three licenses.
  .
  1. The GNU General Public License, version 3.0, in LICENSE-gpl3.txt
