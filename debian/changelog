@@ -10,6 +10,7 @@ hidapi (0.8.0~rc1+git20140818.d17db57+dfsg-2) unstable; urgency=medium
   * d/rules: Enable hardening
   * d/rules: Enable dh_strip of libhidapi-dev package
   * d/copyright: Replace license overview with comment to avoid lintian error
+  * d/gbp.conf: New file with pristine tar configuration
 
  -- Scott Talbert <swt@techie.net>  Thu, 22 Feb 2018 00:57:08 -0500
 
