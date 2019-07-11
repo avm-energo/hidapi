@@ -4,6 +4,7 @@ hidapi (0.9.0+dfsg-1) UNRELEASED; urgency=medium
   * Update to new upstream release 0.9.0
   * d/control: Update debhelper compat version to 12
   * d/control: Update Standards Version to 4.4.0 (no changes needed)
+  * d/rules: Remove get-orig-source (repacking performed by uscan now)
 
  -- Scott Talbert <swt@techie.net>  Wed, 10 Jul 2019 23:19:03 -0400
 
