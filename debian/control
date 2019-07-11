@@ -1,7 +1,7 @@
 Source: hidapi
 Priority: optional
 Maintainer: Scott Talbert <swt@techie.net>
-Build-Depends: debhelper (>= 12), dh-autoreconf, libudev-dev [linux-any], libusb-1.0-0-dev [linux-any], libusb2-dev (>= 10.0-4) [kfreebsd-any], pkg-config
+Build-Depends: debhelper (>= 12), libudev-dev [linux-any], libusb-1.0-0-dev [linux-any], libusb2-dev (>= 10.0-4) [kfreebsd-any], pkg-config
 Standards-Version: 4.4.0
 Section: libs
 Homepage: https://github.com/libusb/hidapi

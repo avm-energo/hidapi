@@ -8,6 +8,7 @@ hidapi (0.9.0+dfsg-1) UNRELEASED; urgency=medium
   * d/rules: Remove dbgsym-migration since it was part of buster release
   * d/*.symbols: Add Build-Depends-Package fields
   * d/rules: Remove --parallel from dh invocation (default in dh 12)
+  * d/control: Remove autoreconf from deps (not needed in dh 12)
 
  -- Scott Talbert <swt@techie.net>  Wed, 10 Jul 2019 23:19:03 -0400
 
