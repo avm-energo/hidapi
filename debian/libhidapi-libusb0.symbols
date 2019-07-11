@@ -1,4 +1,5 @@
 libhidapi-libusb.so.0 libhidapi-libusb0 #MINVER#
+* Build-Depends-Package: libhidapi-dev
  get_usb_code_for_current_locale@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_close@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_enumerate@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg

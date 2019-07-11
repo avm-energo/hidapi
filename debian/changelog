@@ -6,6 +6,7 @@ hidapi (0.9.0+dfsg-1) UNRELEASED; urgency=medium
   * d/control: Update Standards Version to 4.4.0 (no changes needed)
   * d/rules: Remove get-orig-source (repacking performed by uscan now)
   * d/rules: Remove dbgsym-migration since it was part of buster release
+  * d/*.symbols: Add Build-Depends-Package fields
 
  -- Scott Talbert <swt@techie.net>  Wed, 10 Jul 2019 23:19:03 -0400
 
