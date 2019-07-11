@@ -11,9 +11,9 @@ override_dh_auto_configure:
 override_dh_strip:
 	dh_strip -plibhidapi-dev
 ifeq ($(DEB_HOST_ARCH_OS), linux)
-	dh_strip -plibhidapi-libusb0 --dbgsym-migration='libhidapi-libusb0-dbg (<< 0.8.0~rc1+git20140818.d17db57+dfsg-2~)'
-	dh_strip -plibhidapi-hidraw0 --dbgsym-migration='libhidapi-hidraw0-dbg (<< 0.8.0~rc1+git20140818.d17db57+dfsg-2~)'
+	dh_strip -plibhidapi-libusb0
+	dh_strip -plibhidapi-hidraw0
 endif
 ifeq ($(DEB_HOST_ARCH_OS), kfreebsd)
-	dh_strip -plibhidapi0 --dbgsym-migration='libhidapi0-dbg (<< 0.8.0~rc1+git20140818.d17db57+dfsg-2~)'
+	dh_strip -plibhidapi0
 endif
