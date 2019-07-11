@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: hidapi
-Source: https://github.com/signal11/hidapi
+Source: https://github.com/libusb/hidapi
 Files-Excluded:
  windows/ddk_build/makefile
  testgui/mac_support.cpp
@@ -31,7 +31,7 @@ Comment:
  files located at the root of the source distribution.
  These files may also be found in the public source
  code repository located at:
-        http://github.com/signal11/hidapi .
+        http://github.com/libusb/hidapi .
 
 Files: debian/*
 Copyright: 2013-2014 Scott Talbert <swt@techie.net>
