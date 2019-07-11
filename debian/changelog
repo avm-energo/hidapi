@@ -2,6 +2,7 @@ hidapi (0.9.0+dfsg-1) UNRELEASED; urgency=medium
 
   * Switch to new upstream at libusb organization (Closes: #931035)
   * Update to new upstream release 0.9.0
+  * d/control: Update debhelper compat version to 12
 
  -- Scott Talbert <swt@techie.net>  Wed, 10 Jul 2019 23:19:03 -0400
 
