@@ -47,7 +47,7 @@ License: HIDAPI
 
 Files: m4/ax_pthread.m4
 Copyright: Copyright (c) 2008 Steven G. Johnson <stevenj@alum.mit.edu>
-	   Copyright (c) 2011 Daniel Richard G. <skunk@iSKUNK.ORG>
+           Copyright (c) 2011 Daniel Richard G. <skunk@iSKUNK.ORG>
 License: GPL-3+ with Autoconf exception
 
 License: HIDAPI
