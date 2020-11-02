@@ -14,6 +14,7 @@ hidapi (0.10.0+dfsg-1) UNRELEASED; urgency=medium
   * Update d/copyright to reflect file renaming
   * Rules-Requires-Root: no
   * Update symbols files for 0.10.0 release
+  * Add a debian/not-installed file to specify non-installed files
 
  -- Debian Janitor <janitor@jelmer.uk>  Sun, 05 Jan 2020 09:15:22 +0000
 
