@@ -12,6 +12,7 @@ hidapi (0.10.0+dfsg-1) UNRELEASED; urgency=medium
   * Update to new upstream release 0.10.0
   * Update standards version to 4.5.0, no changes needed
   * Update d/copyright to reflect file renaming
+  * Rules-Requires-Root: no
 
  -- Debian Janitor <janitor@jelmer.uk>  Sun, 05 Jan 2020 09:15:22 +0000
 
