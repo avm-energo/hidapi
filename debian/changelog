@@ -15,6 +15,7 @@ hidapi (0.10.0+dfsg-1) UNRELEASED; urgency=medium
   * Rules-Requires-Root: no
   * Update symbols files for 0.10.0 release
   * Add a debian/not-installed file to specify non-installed files
+  * Update to debhelper compat level 13
 
  -- Debian Janitor <janitor@jelmer.uk>  Sun, 05 Jan 2020 09:15:22 +0000
 
