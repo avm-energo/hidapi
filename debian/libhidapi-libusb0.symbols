@@ -8,6 +8,7 @@ libhidapi-libusb.so.0 libhidapi-libusb0 #MINVER#
  hid_free_enumeration@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_get_feature_report@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_get_indexed_string@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
+ hid_get_input_report@Base 0.10.0+dfsg
  hid_get_manufacturer_string@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_get_product_string@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_get_serial_number_string@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
@@ -18,4 +19,6 @@ libhidapi-libusb.so.0 libhidapi-libusb0 #MINVER#
  hid_read_timeout@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_send_feature_report@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_set_nonblocking@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
+ hid_version@Base 0.10.0+dfsg
+ hid_version_str@Base 0.10.0+dfsg
  hid_write@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
