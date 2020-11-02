@@ -40,7 +40,7 @@ Files: m4/pkg.m4
 Copyright: Copyright © 2004 Scott James Remnant <scott@netsplit.com>
 License: GPL-2+
 
-Files: hidtest/hidtest.cpp
+Files: hidtest/test.c
 Copyright: Copyright 2009, All Rights Reserved.
 License: HIDAPI
 
