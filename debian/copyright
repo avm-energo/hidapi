@@ -3,7 +3,6 @@ Upstream-Name: hidapi
 Source: https://github.com/libusb/hidapi
 Files-Excluded:
  windows/ddk_build/makefile
- testgui/mac_support.cpp
 Comment:
  HIDAPI can be used under one of three licenses.
  .

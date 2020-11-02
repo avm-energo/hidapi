@@ -9,6 +9,7 @@ hidapi (0.9.0+dfsg-2) UNRELEASED; urgency=medium
 
   [ Scott Talbert ]
   * Remove unneccessary filename mangling in d/watch
+  * Remove no longer existing file from d/copyright Files-Excluded
 
  -- Debian Janitor <janitor@jelmer.uk>  Sun, 05 Jan 2020 09:15:22 +0000
 
