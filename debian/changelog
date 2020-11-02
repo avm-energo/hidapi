@@ -1,4 +1,4 @@
-hidapi (0.9.0+dfsg-2) UNRELEASED; urgency=medium
+hidapi (0.10.0+dfsg-1) UNRELEASED; urgency=medium
 
   [ Debian Janitor ]
   * Set debhelper-compat version in Build-Depends.
@@ -10,6 +10,7 @@ hidapi (0.9.0+dfsg-2) UNRELEASED; urgency=medium
   [ Scott Talbert ]
   * Remove unneccessary filename mangling in d/watch
   * Remove no longer existing file from d/copyright Files-Excluded
+  * Update to new upstream release 0.10.0
 
  -- Debian Janitor <janitor@jelmer.uk>  Sun, 05 Jan 2020 09:15:22 +0000
 
