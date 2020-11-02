@@ -5,12 +5,12 @@ hidapi (0.10.0+dfsg-1) UNRELEASED; urgency=medium
   * debian/copyright: use spaces rather than tabs to start continuation
     lines.
   * Drop unnecessary dependency on dh-autoreconf.
-  * Update standards version to 4.4.1, no changes needed.
 
   [ Scott Talbert ]
   * Remove unneccessary filename mangling in d/watch
   * Remove no longer existing file from d/copyright Files-Excluded
   * Update to new upstream release 0.10.0
+  * Update standards version to 4.5.0, no changes needed
 
  -- Debian Janitor <janitor@jelmer.uk>  Sun, 05 Jan 2020 09:15:22 +0000
 
