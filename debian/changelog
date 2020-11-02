@@ -1,4 +1,4 @@
-hidapi (0.10.0+dfsg-1) UNRELEASED; urgency=medium
+hidapi (0.10.0+dfsg-1) unstable; urgency=medium
 
   [ Debian Janitor ]
   * Set debhelper-compat version in Build-Depends.
@@ -17,7 +17,7 @@ hidapi (0.10.0+dfsg-1) UNRELEASED; urgency=medium
   * Add a debian/not-installed file to specify non-installed files
   * Update to debhelper compat level 13
 
- -- Debian Janitor <janitor@jelmer.uk>  Sun, 05 Jan 2020 09:15:22 +0000
+ -- Scott Talbert <swt@techie.net>  Sun, 01 Nov 2020 23:06:57 -0500
 
 hidapi (0.9.0+dfsg-1) unstable; urgency=medium
 
