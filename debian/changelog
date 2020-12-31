@@ -1,3 +1,9 @@
+hidapi (0.10.1+dfsg-1) UNRELEASED; urgency=medium
+
+  * Update to new upstream release 0.10.1
+
+ -- Scott Talbert <swt@techie.net>  Thu, 31 Dec 2020 14:58:59 -0500
+
 hidapi (0.10.0+dfsg-1) unstable; urgency=medium
 
   [ Debian Janitor ]
