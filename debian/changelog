@@ -1,6 +1,7 @@
 hidapi (0.10.1+dfsg-1) UNRELEASED; urgency=medium
 
   * Update to new upstream release 0.10.1
+  * Update standards version to 4.5.1, no changes needed
 
  -- Scott Talbert <swt@techie.net>  Thu, 31 Dec 2020 14:58:59 -0500
 
