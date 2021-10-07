@@ -1,8 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: hidapi
 Source: https://github.com/libusb/hidapi
-Files-Excluded:
- windows/ddk_build/makefile
 Comment:
  HIDAPI can be used under one of three licenses.
  .
