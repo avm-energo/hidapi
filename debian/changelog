@@ -7,6 +7,7 @@ hidapi (0.11.0-1) UNRELEASED; urgency=medium
   [ Scott Talbert ]
   * Remove repacking as non-DFSG files removed upstream
   * Update to new upstream release 0.11.0
+  * Update Standards-Version to 4.6.0 (no changes needed)
 
  -- Debian Janitor <janitor@jelmer.uk>  Tue, 24 Aug 2021 04:40:22 -0000
 
