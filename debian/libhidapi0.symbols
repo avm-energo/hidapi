@@ -6,6 +6,7 @@ libhidapi.so.0 libhidapi0 #MINVER#
  hid_error@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_exit@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_free_enumeration@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
+ hid_get_device_info@Base 0.13.0
  hid_get_feature_report@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_get_indexed_string@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_get_input_report@Base 0.10.0+dfsg
