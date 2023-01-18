@@ -1,6 +1,7 @@
 hidapi (0.13.1-1) UNRELEASED; urgency=medium
 
   * Update to new upstream release 0.13.1
+  * Update Standards-Version to 4.6.2
 
  -- Scott Talbert <swt@techie.net>  Tue, 17 Jan 2023 19:46:33 -0500
 
