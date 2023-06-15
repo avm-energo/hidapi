@@ -12,6 +12,7 @@ libhidapi-libusb.so.0 libhidapi-libusb0 #MINVER#
  hid_get_input_report@Base 0.10.0+dfsg
  hid_get_manufacturer_string@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_get_product_string@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
+ hid_get_report_descriptor@Base 0.14.0
  hid_get_serial_number_string@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_init@Base 0.8.0~rc1+git20140201.3a66d4e+dfsg
  hid_libusb_wrap_sys_device@Base 0.11.0
