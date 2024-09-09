@@ -1,15 +1,15 @@
 get_filename_component(PROJECT_ROOT "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
 
 # Read version from file
-file(READ "${PROJECT_ROOT}/VERSION" RAW_VERSION_STR)
-string(REGEX MATCH "^([0-9]+\\.[0-9]+\\.[0-9]+)(.*)" VERSION_STR "${RAW_VERSION_STR}")
+# file(READ "${PROJECT_ROOT}/VERSION" RAW_VERSION_STR)
+# string(REGEX MATCH "^([0-9]+\\.[0-9]+\\.[0-9]+)(.*)" VERSION_STR "${RAW_VERSION_STR}")
 
-if(NOT VERSION_STR)
-    message(FATAL_ERROR "Broken VERSION file, couldn't parse '${PROJECT_ROOT}/VERSION' with content: '${RAW_VERSION_STR}'")
-endif()
+# if(NOT VERSION_STR)
+    # message(FATAL_ERROR "Broken VERSION file, couldn't parse '${PROJECT_ROOT}/VERSION' with content: '${RAW_VERSION_STR}'")
+# endif()
 
-set(VERSION "${CMAKE_MATCH_1}")
-string(STRIP "${CMAKE_MATCH_2}" VERSION_SUFFIX)
+set(VERSION 0.15.0)
+#string(STRIP "${CMAKE_MATCH_2}" VERSION_SUFFIX)
 # compatibility with find_package() vs add_subdirectory
 set(hidapi_VERSION "${VERSION}" PARENT_SCOPE)
 #
