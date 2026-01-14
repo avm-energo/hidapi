@@ -1,4 +1,10 @@
-cmake_minimum_required(VERSION 3.1.3...3.25 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.25)
+
+project(hidapi LANGUAGES C
+    VERSION 1.0.0
+    HOMEPAGE_URL "https://git.avmenergo.ru/avm-energo/hidapi.git"
+    DESCRIPTION "a general-purpose lossless data-compression library"
+)
 
 if(NOT CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     add_subdirectory(src)
@@ -31,13 +37,7 @@ endif()
 unset(_build_type_index)
 #
 
-project(hidapi LANGUAGES C)
-
-if(APPLE)
-    if(NOT CMAKE_VERSION VERSION_LESS "3.15")
-        option(CMAKE_FRAMEWORK "Build macOS/iOS Framework version of the library" OFF)
-    endif()
-elseif(NOT WIN32)
+if(NOT WIN32)
     if(CMAKE_SYSTEM_NAME MATCHES "Linux")
         option(HIDAPI_WITH_HIDRAW "Build HIDRAW-based implementation of HIDAPI" ON)
         option(HIDAPI_WITH_LIBUSB "Build LIBUSB-based implementation of HIDAPI" ON)
@@ -46,8 +46,6 @@ elseif(NOT WIN32)
         option(HIDAPI_WITH_NETBSD "Build NetBSD/UHID implementation of HIDAPI" ON)
     endif()
 endif()
-
-option(BUILD_SHARED_LIBS "Build shared version of the libraries, otherwise build statically" ON)
 
 set(HIDAPI_INSTALL_TARGETS ON)
 set(HIDAPI_PRINT_VERSION ON)
