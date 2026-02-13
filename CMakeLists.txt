@@ -1,106 +1,104 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(hidapi LANGUAGES C
+project(avm-hidapi LANGUAGES C
     VERSION 1.0.0
+    LANGUAGES C
     HOMEPAGE_URL "https://git.avmenergo.ru/avm-energo/hidapi.git"
-    DESCRIPTION "a general-purpose lossless data-compression library"
+    DESCRIPTION "A USB HID application library for AVM-Energo C++ projects"
+)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+if(MSVC)
+  add_compile_definitions(_CRT_SECURE_NO_WARNINGS)
+  add_compile_definitions(_CRT_NONSTDC_NO_DEPRECATE)
+endif(MSVC)
+
+# The library
+
+include(GNUInstallDirs)
+
+# Library building settings
+if(BUILD_SHARED_LIBS)
+    message(STATUS "${PROJECT_NAME} ${PROJECT_VERSION} SHARED LIBRARY")
+    add_library(${PROJECT_NAME} SHARED ${h_sources} ${cpp_sources})
+    target_compile_definitions(${PROJECT_NAME} PRIVATE -DAVM_EXPORTS)
+    target_compile_definitions(${PROJECT_NAME} INTERFACE -DAVM_IMPORTS)
+else()
+    message(STATUS "${PROJECT_NAME} STATIC LIBRARY")
+    add_library(${PROJECT_NAME} STATIC ${h_sources} ${cpp_sources})
+    target_compile_definitions(${PROJECT_NAME} PUBLIC -DHAVE_STATIC_BUILD)
+endif()
+
+add_library(avm-energo::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
+
+set(public_headers "${CMAKE_CURRENT_SOURCE_DIR}/hidapi/hidapi.h")
+
+# Set project version as target property
+set_target_properties(${PROJECT_NAME} PROPERTIES
+  VERSION ${PROJECT_VERSION}
+  SOVERSION ${PROJECT_VERSION_MAJOR}
+  PUBLIC_HEADER "${public_headers}""
 )
 
-if(NOT CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-    add_subdirectory(src)
-    # compatibility with find_package() vs add_subdirectory
-    set(hidapi_VERSION "${hidapi_VERSION}" PARENT_SCOPE)
-    return()
-endif()
-# All of the below in this file is meant for a standalone build.
-# When building as a subdirectory of a larger project, most of the options may not make sense for it,
-# so it is up to developer to configure those, e.g.:
-#
-# # a subfolder of a master project, e.g.: 3rdparty/hidapi/CMakeLists.txt
-#
-# set(HIDAPI_WITH_HIDRAW OFF)
-# set(CMAKE_FRAMEWORK ON)
-# # and keep everything else to their defaults
-# add_subdirectory(hidapi)
-#
-
-set(DEFAULT_CMAKE_BUILD_TYPES "Debug" "Release" "MinSizeRel" "RelWithDebInfo")
-if(NOT DEFINED CMAKE_BUILD_TYPE OR NOT CMAKE_BUILD_TYPE)
-    set(CMAKE_BUILD_TYPE "Release" CACHE STRING "${DEFAULT_CMAKE_BUILD_TYPES}" FORCE)
-endif()
-# This part is for convenience, when used one of the standard build types with cmake-gui
-list(FIND DEFAULT_CMAKE_BUILD_TYPES "${CMAKE_BUILD_TYPE}" _build_type_index)
-if(${_build_type_index} GREATER -1)
-    # set it optionally, so a custom CMAKE_BUILD_TYPE can be used as well, if needed
-    set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS ${DEFAULT_CMAKE_BUILD_TYPES})
-endif()
-unset(_build_type_index)
-#
-
-if(NOT WIN32)
-    if(CMAKE_SYSTEM_NAME MATCHES "Linux")
-        option(HIDAPI_WITH_HIDRAW "Build HIDRAW-based implementation of HIDAPI" ON)
-        option(HIDAPI_WITH_LIBUSB "Build LIBUSB-based implementation of HIDAPI" ON)
-    endif()
-    if(CMAKE_SYSTEM_NAME MATCHES "NetBSD")
-        option(HIDAPI_WITH_NETBSD "Build NetBSD/UHID implementation of HIDAPI" ON)
-    endif()
+# Using compile warnings to detect bugs and mistakes
+if(SYSTEM_NAME STREQUAL "windows")
+  target_compile_options(${PROJECT_NAME} PRIVATE)
+else() # # GCC or Clang
+  target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wpedantic -Wno-nullability-extension)
 endif()
 
-set(HIDAPI_INSTALL_TARGETS ON)
-set(HIDAPI_PRINT_VERSION ON)
+target_link_libraries(
+    ${PROJECT_NAME} PUBLIC
+)
 
-set(IS_DEBUG_BUILD OFF)
-if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-    set(IS_DEBUG_BUILD ON)
-endif()
+target_include_directories(${PROJECT_NAME} PUBLIC
+  "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>"
+  "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
 
-option(HIDAPI_ENABLE_ASAN "Build HIDAPI with ASAN address sanitizer instrumentation" OFF)
+# --- Install libs and binaries ---
+set(PROJECT_INSTALL_CMAKEDIR "${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME}"
+    CACHE STRING "Path to ${PROJECT_NAME} CMake files")
 
-if(HIDAPI_ENABLE_ASAN)
-    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fsanitize=address")
-    if(MSVC)
-        # the default is to have "/INCREMENTAL" which causes a warning when "-fsanitize=address" is present
-        set(CMAKE_EXE_LINKER_FLAGS_DEBUG "${CMAKE_EXE_LINKER_FLAGS_DEBUG} /INCREMENTAL:NO")
-        set(CMAKE_SHARED_LINKER_FLAGS_DEBUG "${CMAKE_SHARED_LINKER_FLAGS_DEBUG} /INCREMENTAL:NO")
-        set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "${CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO} /INCREMENTAL:NO")
-        set(CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO "${CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO} /INCREMENTAL:NO")
-    endif()
-endif()
+install(TARGETS ${PROJECT_NAME}
+        EXPORT ${PROJECT_NAME}_Targets
+        ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+        PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+    )
 
 if(WIN32)
-    # so far only Windows has tests
-    option(HIDAPI_WITH_TESTS "Build HIDAPI (unit-)tests" ${IS_DEBUG_BUILD})
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/windows" windows)
 else()
-    set(HIDAPI_WITH_TESTS OFF)
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/linux" linux)
 endif()
 
-if(HIDAPI_WITH_TESTS)
-    enable_testing()
-endif()
+include(CMakePackageConfigHelpers)
 
-if(WIN32)
-    option(HIDAPI_BUILD_PP_DATA_DUMP "Build small Windows console application pp_data_dump.exe" ${IS_DEBUG_BUILD})
-endif()
+# create version file for cmake project
+write_basic_package_version_file(${PROJECT_NAME}ConfigVersion.cmake
+    VERSION ${PROJECT_VERSION}
+    COMPATIBILITY SameMajorVersion)
 
-add_subdirectory(src)
+configure_package_config_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/cmake/in/${PROJECT_NAME}Config.cmake.in"
+    "${PROJECT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+    INSTALL_DESTINATION
+    ${PROJECT_INSTALL_CMAKEDIR})
 
-option(HIDAPI_BUILD_HIDTEST "Build small console test application hidtest" ${IS_DEBUG_BUILD})
-if(HIDAPI_BUILD_HIDTEST)
-    add_subdirectory(hidtest)
-endif()
+install(EXPORT ${PROJECT_NAME}_Targets
+        FILE ${PROJECT_NAME}Targets.cmake
+        NAMESPACE ${PROJECT_NAME}::
+        DESTINATION ${PROJECT_INSTALL_CMAKEDIR})
 
-if(HIDAPI_ENABLE_ASAN)
-    if(NOT MSVC)
-        # MSVC doesn't recognize those options, other compilers - requiring it
-        foreach(HIDAPI_TARGET hidapi_winapi hidapi_darwin hidapi_hidraw hidapi_libusb hidtest_hidraw hidtest_libusb hidtest)
-            if(TARGET ${HIDAPI_TARGET})
-                if(BUILD_SHARED_LIBS)
-                    target_link_options(${HIDAPI_TARGET} PRIVATE -fsanitize=address)
-                else()
-                    target_link_options(${HIDAPI_TARGET} PUBLIC -fsanitize=address)
-                endif()
-            endif()
-        endforeach()
-    endif()
-endif()
+install(FILES "${PROJECT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+        "${PROJECT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
+        DESTINATION ${PROJECT_INSTALL_CMAKEDIR})
+
+set(VERSION_IN ${CMAKE_CURRENT_SOURCE_DIR}/VERSION.in)
+set(VERSION_OUT ${CMAKE_CURRENT_SOURCE_DIR}/package/src/VERSION)
+configure_file(${VERSION_IN} ${VERSION_OUT} @ONLY)
