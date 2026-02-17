@@ -1,0 +1,9 @@
+Source: avm-hidapi
+Priority: optional
+Maintainer: AVM-Energo <support@avmenergo.ru>
+Section: devel
+
+Package: avm-hidapi
+Description: HidAPI library for AVM-Energo projects
+Architecture: amd64
+Depends: ${shlibs:Depends}
