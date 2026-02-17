@@ -62,8 +62,8 @@ write_basic_package_version_file(${SUBPROJECT_NAME}ConfigVersion.cmake
 configure_package_config_file(
     "${CMAKE_SOURCE_DIR}/cmake/in/${SUBPROJECT_NAME}Config.cmake.in"
     "${PROJECT_BINARY_DIR}/${SUBPROJECT_NAME}Config.cmake"
-    INSTALL_DESTINATION
-    ${PROJECT_INSTALL_CMAKEDIR})
+    INSTALL_DESTINATION ${PROJECT_INSTALL_CMAKEDIR}
+)
 
 install(FILES "${PROJECT_BINARY_DIR}/${SUBPROJECT_NAME}Config.cmake"
         "${PROJECT_BINARY_DIR}/${SUBPROJECT_NAME}ConfigVersion.cmake"
