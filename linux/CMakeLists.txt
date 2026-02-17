@@ -41,6 +41,8 @@ set_target_properties(${SUBPROJECT_NAME} PROPERTIES
 # compatibility with find_package()
 add_library(avm-energo::hidraw ALIAS ${SUBPROJECT_NAME})
 
+set(PROJECT_INSTALL_CMAKEDIR "${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME}")
+
 include(CMakePackageConfigHelpers)
 
 # create version file for cmake project
